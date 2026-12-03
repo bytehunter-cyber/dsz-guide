@@ -1,0 +1,2417 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《登神者：天阶咏叹》1.6.1fix 全流程攻略 · 典藏圣典版</title>
+  <style>
+    :root {
+      --bg: #07080d;
+      --bg-elevated: #0e111b;
+      --bg-card: rgba(15, 18, 29, 0.88);
+      --bg-card-solid: #111522;
+      --bg-subtle: rgba(25, 30, 48, 0.72);
+      --bg-subtle-hover: rgba(34, 41, 64, 0.85);
+      --note-bg: rgba(56, 189, 248, 0.055);
+      --note-border: rgba(56, 189, 248, 0.22);
+      --text: #eceff7;
+      --text-muted: #97a3ba;
+      --text-dim: #64728c;
+      --border: rgba(212, 175, 55, 0.14);
+      --border-soft: rgba(148, 163, 184, 0.12);
+      --border-hover: rgba(245, 196, 81, 0.42);
+      --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+
+      --gold: #f0c050;
+      --gold-bright: #fde047;
+      --gold-soft: rgba(240, 192, 80, 0.11);
+      --gold-glow: rgba(240, 192, 80, 0.24);
+
+      --purple: #c084fc;
+      --purple-soft: rgba(192, 132, 252, 0.12);
+      --purple-glow: rgba(192, 132, 252, 0.24);
+
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.11);
+      --cyan-glow: rgba(56, 189, 248, 0.24);
+
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.12);
+      --rose-glow: rgba(251, 113, 133, 0.24);
+
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.12);
+
+      --shadow: 0 24px 50px rgba(0, 0, 0, 0.52);
+      --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.28);
+      --tip-bg: rgba(11, 14, 24, 0.97);
+      --tip-border: rgba(240, 192, 80, 0.48);
+
+      --radius: 16px;
+      --radius-md: 11px;
+      --font-display: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    body.light {
+      --bg: #f3f1ec;
+      --bg-elevated: #fbfaf7;
+      --bg-card: rgba(255, 254, 250, 0.94);
+      --bg-card-solid: #fffefa;
+      --bg-subtle: #edeae1;
+      --bg-subtle-hover: #e5e0d4;
+      --note-bg: #eef7fc;
+      --note-border: #b6def5;
+      --text: #1c1f29;
+      --text-muted: #585f70;
+      --text-dim: #808799;
+      --border: rgba(168, 120, 32, 0.18);
+      --border-soft: rgba(28, 31, 41, 0.09);
+      --border-hover: rgba(168, 100, 16, 0.42);
+      --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+      --gold: #9a5b08;
+      --gold-bright: #b45309;
+      --gold-soft: rgba(154, 91, 8, 0.09);
+      --gold-glow: rgba(154, 91, 8, 0.16);
+
+      --purple: #6d28d9;
+      --purple-soft: rgba(109, 40, 217, 0.08);
+      --purple-glow: rgba(109, 40, 217, 0.15);
+
+      --cyan: #0369a1;
+      --cyan-soft: rgba(3, 105, 161, 0.08);
+      --cyan-glow: rgba(3, 105, 161, 0.15);
+
+      --rose: #be123c;
+      --rose-soft: rgba(190, 18, 60, 0.08);
+      --rose-glow: rgba(190, 18, 60, 0.15);
+
+      --emerald: #047857;
+      --emerald-soft: rgba(4, 120, 87, 0.09);
+
+      --shadow: 0 14px 36px rgba(28, 31, 41, 0.08);
+      --shadow-sm: 0 4px 12px rgba(28, 31, 41, 0.05);
+      --tip-bg: rgba(255, 254, 250, 0.98);
+      --tip-border: rgba(154, 91, 8, 0.38);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 75% 45% at 15% -5%, rgba(168, 85, 247, 0.15), transparent 58%),
+        radial-gradient(ellipse 65% 40% at 88% 2%, rgba(240, 192, 80, 0.11), transparent 55%),
+        radial-gradient(ellipse 55% 45% at 50% 105%, rgba(56, 189, 248, 0.07), transparent 55%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.76;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Subtle celestial grid */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(240, 192, 80, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(240, 192, 80, 0.022) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at 50% 30%, black 35%, transparent 92%);
+    }
+
+    body.light::before {
+      background-image:
+        linear-gradient(rgba(154, 91, 8, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(154, 91, 8, 0.03) 1px, transparent 1px);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.24); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(240, 192, 80, 0.48); }
+
+    /* Hero Header */
+    .hero {
+      position: relative;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(13, 16, 27, 0.92) 0%, rgba(7, 8, 13, 0.65) 100%);
+      backdrop-filter: blur(18px);
+      padding: 32px 24px 28px;
+    }
+
+    body.light .hero {
+      background: linear-gradient(180deg, rgba(255, 254, 250, 0.97) 0%, rgba(243, 241, 236, 0.85) 100%);
+    }
+
+    .hero-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.8px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      letter-spacing: 0.25px;
+    }
+
+    .badge-gold { background: var(--gold-soft); color: var(--gold); border-color: rgba(240, 192, 80, 0.28); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); border-color: rgba(192, 132, 252, 0.28); }
+    .badge-rose { background: var(--rose-soft); color: var(--rose); border-color: rgba(251, 113, 133, 0.28); }
+    .badge-emerald { background: var(--emerald-soft); color: var(--emerald); border-color: rgba(52, 211, 153, 0.28); }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      cursor: pointer;
+      background: var(--bg-card-solid);
+      color: var(--text);
+      border: 1px solid var(--border-soft);
+      padding: 6px 13px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: var(--shadow-sm), var(--inner-highlight);
+    }
+
+    .btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px var(--gold-glow);
+    }
+
+    .btn.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .hero-eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+      opacity: 0.9;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      line-height: 1.24;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(100deg, #fde047 0%, #f0c050 45%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    body.light .hero h1 span {
+      background: linear-gradient(100deg, #9a5b08 0%, #6d28d9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 14.5px;
+      max-width: 900px;
+      margin-bottom: 22px;
+    }
+
+    .hero-sub strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Unified Dashboard Row */
+    .hero-dashboard {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .progress-box, .search-box {
+      min-height: 52px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow-sm), var(--inner-highlight);
+    }
+
+    .progress-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .progress-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 110px;
+      height: 9px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #a855f7, #f0c050, #38bdf8);
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 12px rgba(240, 192, 80, 0.4);
+    }
+
+    .progress-stat {
+      font-size: 13.2px;
+      font-weight: 800;
+      color: var(--gold);
+      min-width: 86px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .search-box {
+      gap: 10px;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--border-hover);
+      box-shadow: 0 0 0 3px var(--gold-soft);
+    }
+
+    .search-icon {
+      color: var(--gold);
+      font-size: 14px;
+      opacity: 0.85;
+      flex-shrink: 0;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 13.6px;
+      font-family: inherit;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-dim);
+    }
+
+    .search-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--cyan);
+      white-space: nowrap;
+      display: none;
+    }
+
+    .search-clear {
+      cursor: pointer;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      font-size: 12px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .search-clear:hover {
+      color: var(--text);
+      border-color: var(--gold);
+    }
+
+    /* Main Layout */
+    .layout {
+      max-width: 1240px;
+      margin: 28px auto 84px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 276px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Sidebar Codex */
+    .sidebar {
+      position: sticky;
+      top: 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 14px;
+      box-shadow: var(--shadow), var(--inner-highlight);
+      backdrop-filter: blur(14px);
+    }
+
+    .sidebar-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+      padding-left: 10px;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-list a {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 13.4px;
+      font-weight: 500;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      border-left: 3px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    .nav-list a:hover {
+      background: var(--bg-subtle);
+      color: var(--text);
+    }
+
+    .nav-list a.active {
+      background: linear-gradient(90deg, var(--gold-soft), rgba(240, 192, 80, 0.02));
+      border-color: rgba(240, 192, 80, 0.18);
+      border-left-color: var(--gold);
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .nav-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .nav-progress {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      border: 1px solid var(--border-soft);
+    }
+
+    .nav-progress.complete {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .nav-time {
+      font-size: 11px;
+      opacity: 0.7;
+      font-variant-numeric: tabular-nums;
+      min-width: 36px;
+      text-align: right;
+    }
+
+    .nav-divider {
+      height: 1px;
+      background: var(--border-soft);
+      margin: 14px 0;
+    }
+
+    .legend {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 12px;
+      color: var(--text-muted);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 6px;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .legend-tip {
+      grid-column: 1 / -1;
+      margin-top: 6px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      color: var(--cyan);
+      font-size: 11.6px;
+      line-height: 1.55;
+    }
+
+    /* Main Content */
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .phase-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      box-shadow: var(--shadow), var(--inner-highlight);
+      backdrop-filter: blur(14px);
+      scroll-margin-top: 22px;
+      overflow: hidden;
+    }
+
+    .phase-card.search-hidden {
+      display: none;
+    }
+
+    /* Stylized Arcane Top Hairline & Corner Accents */
+    .phase-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--purple) 55%, transparent 95%);
+      opacity: 0.82;
+    }
+
+    .phase-card.special::before {
+      background: linear-gradient(90deg, var(--cyan), var(--purple) 55%, var(--emerald) 90%, transparent);
+      opacity: 0.88;
+    }
+
+    .phase-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .phase-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .phase-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, var(--gold-soft), var(--purple-soft));
+      color: var(--gold);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(240, 192, 80, 0.35);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22), inset 0 0 12px rgba(240, 192, 80, 0.08);
+      flex-shrink: 0;
+    }
+
+    .phase-card.special .phase-num {
+      background: linear-gradient(145deg, var(--cyan-soft), var(--purple-soft));
+      color: var(--cyan);
+      border-color: rgba(56, 189, 248, 0.38);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22), inset 0 0 12px rgba(56, 189, 248, 0.08);
+    }
+
+    .phase-header h2 {
+      font-family: var(--font-display);
+      font-size: 21.5px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: 0.4px;
+    }
+
+    .phase-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .phase-stat-pill {
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(240, 192, 80, 0.28);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .phase-stat-pill.complete {
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border-color: rgba(52, 211, 153, 0.32);
+    }
+
+    .time-pill {
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    /* Callout */
+    .callout {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-left: 3px solid var(--purple);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .callout.gold { border-left-color: var(--gold); }
+    .callout.cyan { border-left-color: var(--cyan); }
+    .callout strong { color: var(--gold); }
+
+    /* Step Blocks */
+    .step-group {
+      margin-bottom: 24px;
+    }
+
+    .step-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-heading {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      letter-spacing: 0.2px;
+    }
+
+    .step-heading::before {
+      content: "◆";
+      font-size: 11px;
+      color: var(--gold);
+      display: inline-block;
+    }
+
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-item {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-soft);
+      border-left: 3px solid transparent;
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.light .check-item {
+      background: #f9f7f2;
+    }
+
+    .check-item:hover {
+      border-color: var(--border-hover);
+      border-left-color: var(--gold);
+      background: rgba(255, 255, 255, 0.036);
+    }
+
+    body.light .check-item:hover {
+      background: #ffffff;
+      box-shadow: 0 4px 14px rgba(28, 31, 41, 0.05);
+    }
+
+    .check-item.done {
+      opacity: 0.52;
+      border-left-color: var(--emerald);
+    }
+
+    .check-item.done .main-step-text {
+      text-decoration: line-through;
+      text-decoration-color: rgba(148, 163, 184, 0.5);
+    }
+
+    .check-item.hidden-by-filter {
+      display: none;
+    }
+
+    .check-item.search-match {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.24);
+    }
+
+    /* Checkbox */
+    .check-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      margin-top: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.8px solid rgba(148, 163, 184, 0.45);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      flex-shrink: 0;
+      position: relative;
+      transition: all 0.18s ease;
+    }
+
+    .check-item input[type="checkbox"]:hover {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--gold-soft);
+    }
+
+    .check-item input[type="checkbox"]:checked {
+      background: linear-gradient(135deg, #f0c050, #d99b1e);
+      border-color: #f0c050;
+    }
+
+    .check-item input[type="checkbox"]:checked::after {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 2px;
+      width: 5px;
+      height: 10px;
+      border: solid #11131a;
+      border-width: 0 2.2px 2.2px 0;
+      transform: rotate(45deg);
+    }
+
+    .check-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .main-step-text {
+      font-size: 14.5px;
+    }
+
+    /* Collapsible Mod Notes */
+    details.mod-note {
+      margin-top: 12px;
+      background: var(--note-bg);
+      border: 1px solid var(--note-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13.2px;
+      color: var(--text-muted);
+    }
+
+    details.mod-note summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--cyan);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      user-select: none;
+      transition: opacity 0.15s ease;
+    }
+
+    details.mod-note summary:hover { opacity: 0.85; }
+    details.mod-note summary::-webkit-details-marker { display: none; }
+    details.mod-note summary::before {
+      content: "▸";
+      display: inline-block;
+      transition: transform 0.2s ease;
+      font-size: 12px;
+    }
+    details.mod-note[open] summary::before { transform: rotate(90deg); }
+
+    .note-content {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--note-border);
+      line-height: 1.7;
+      color: var(--text);
+    }
+
+    .note-content p { margin-bottom: 6px; }
+    .note-content p:last-child { margin-bottom: 0; }
+
+    .mod-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 5px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    /* Tidy Sub-Grid */
+    .sub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .mini-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.4px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .mini-card:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-subtle-hover);
+    }
+
+    .mini-card-title {
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 4px;
+      font-size: 13.8px;
+    }
+
+    /* Crafted RPG Codex Pills */
+    .item, .boss, .magic, .loc {
+      display: inline-flex;
+      align-items: center;
+      font-weight: 600;
+      padding: 1px 7px;
+      margin: 0 1px;
+      border-radius: 6px;
+      font-size: 0.92em;
+      line-height: 1.48;
+      border: 1px solid transparent;
+      vertical-align: baseline;
+      transition: all 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-tip] { cursor: pointer; }
+
+    .item {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: rgba(240, 192, 80, 0.28);
+    }
+    .item[data-tip]:hover {
+      background: rgba(240, 192, 80, 0.22);
+      border-color: var(--gold);
+      transform: translateY(-1px);
+      box-shadow: 0 3px 10px var(--gold-glow);
+    }
+
+    .magic {
+      background: var(--purple-soft);
+      color: var(--purple);
+      border-color: rgba(192, 132, 252, 0.28);
+    }
+    .magic[data-tip]:hover {
+      background: rgba(192, 132, 252, 0.22);
+      border-color: var(--purple);
+      transform: translateY(-1px);
+      box-shadow: 0 3px 10px var(--purple-glow);
+    }
+
+    .boss {
+      background: var(--rose-soft);
+      color: var(--rose);
+      border-color: rgba(251, 113, 133, 0.28);
+    }
+    .boss[data-tip]:hover {
+      background: rgba(251, 113, 133, 0.22);
+      border-color: var(--rose);
+      transform: translateY(-1px);
+      box-shadow: 0 3px 10px var(--rose-glow);
+    }
+
+    .loc {
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border-color: rgba(56, 189, 248, 0.28);
+    }
+    .loc[data-tip]:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--cyan);
+      transform: translateY(-1px);
+      box-shadow: 0 3px 10px var(--cyan-glow);
+    }
+
+    /* Symmetrical 2-Column Wiki Grid */
+    .wiki-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .wiki-grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-bottom: 0;
+    }
+
+    .wiki-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.2s ease;
+    }
+
+    .wiki-card:hover {
+      border-color: rgba(192, 132, 252, 0.42);
+    }
+
+    .wiki-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .wiki-card-title {
+      font-size: 14.8px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .wiki-card-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--purple-soft);
+      color: var(--purple);
+      white-space: nowrap;
+    }
+
+    .wiki-card p, .wiki-card li {
+      font-size: 13.4px;
+      color: var(--text);
+      line-height: 1.66;
+    }
+
+    .wiki-card ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    /* Tables */
+    .mini-table-wrap, .table-wrap {
+      margin: 10px 0;
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      background: var(--bg-card-solid);
+    }
+
+    .table-wrap { margin: 0; }
+
+    .mini-table, table.main-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.4px;
+      text-align: left;
+    }
+
+    table.main-table { font-size: 14px; }
+
+    .mini-table th, table.main-table th {
+      padding: 11px 14px;
+      background: var(--bg-subtle);
+      color: var(--gold);
+      font-weight: 700;
+      border-bottom: 1px solid var(--border-soft);
+      white-space: nowrap;
+    }
+
+    table.main-table th { padding: 13px 16px; }
+
+    .mini-table td, table.main-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+
+    table.main-table td { padding: 14px 16px; }
+
+    .mini-table tbody tr:last-child td,
+    table.main-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .mini-table tbody tr:hover,
+    table.main-table tbody tr:hover {
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    body.light .mini-table tbody tr:hover,
+    body.light table.main-table tbody tr:hover {
+      background: #f5f2ea;
+    }
+
+    .cat-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 12.2px;
+      font-weight: 700;
+      background: var(--purple-soft);
+      color: var(--purple);
+      white-space: nowrap;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 12.4px;
+      color: var(--cyan);
+    }
+
+    /* Empty search state */
+    .empty-search {
+      display: none;
+      text-align: center;
+      padding: 46px 24px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    .empty-search strong {
+      display: block;
+      font-size: 16px;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    /* Floating Smart Tooltip */
+    .floating-tooltip {
+      position: fixed;
+      z-index: 9999;
+      max-width: 340px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: var(--tip-bg);
+      color: var(--text);
+      border: 1px solid var(--tip-border);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.56);
+      backdrop-filter: blur(14px);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(6px) scale(0.98);
+      transition: opacity 0.15s ease, transform 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+      font-size: 13px;
+      line-height: 1.62;
+    }
+
+    .floating-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .tip-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .tip-title {
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--gold);
+    }
+
+    .tip-mod {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      white-space: nowrap;
+    }
+
+    .tip-body { color: var(--text); }
+
+    /* Back to Top Button */
+    .back-to-top {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 900;
+      cursor: pointer;
+      background: var(--bg-card-solid);
+      color: var(--gold);
+      border: 1px solid rgba(240, 192, 80, 0.38);
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-size: 12.8px;
+      font-weight: 700;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.22s ease;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background: var(--gold-soft);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px var(--gold-glow);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      padding: 26px 24px;
+      border-top: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.16);
+    }
+
+    body.light footer {
+      background: rgba(255, 254, 250, 0.75);
+    }
+
+    /* Responsive */
+    @media (max-width: 1020px) {
+      .wiki-grid.cols-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 920px) {
+      .hero-dashboard {
+        grid-template-columns: 1fr;
+      }
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+      }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .nav-list a {
+        flex: 1 1 180px;
+      }
+      .wiki-grid {
+        grid-template-columns: 1fr;
+      }
+      .phase-card {
+        padding: 22px 18px;
+      }
+      .back-to-top {
+        right: 16px;
+        bottom: 16px;
+        padding: 8px 13px;
+      }
+    }
+
+    /* Print */
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      body::before { display: none; }
+      .sidebar, .controls, .hero-dashboard, .floating-tooltip, .back-to-top { display: none !important; }
+      .layout { display: block; margin: 0; padding: 0; }
+      .phase-card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; margin-bottom: 16px; background: #fff; }
+      details.mod-note { border: 1px solid #bbb; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div class="badges">
+          <span class="badge badge-gold">✦ 版本 1.6.1fix</span>
+          <span class="badge badge-purple">诡厄巫法入门 → 近战精通</span>
+          <span class="badge badge-rose">困难难度 · 狂战士</span>
+          <span class="badge badge-emerald">全词条交互提示 + 诡厄巫法 & 神化专题百科</span>
+        </div>
+        <div class="controls">
+          <button class="btn" id="hideDoneBtn" type="button">仅看未完成</button>
+          <button class="btn" id="toggleNotesBtn" type="button">收起折叠备注</button>
+          <button class="btn" id="themeBtn" type="button">切换亮色主题</button>
+          <button class="btn" id="resetBtn" type="button">重置勾选</button>
+        </div>
+      </div>
+
+      <div class="hero-eyebrow">ASCENSION CODEX · 1.6.1FIX COMPLETE WALKTHROUGH</div>
+      <h1>《登神者：<span>天阶咏叹</span>》全流程攻略 · 典藏圣典版</h1>
+      <p class="hero-sub">
+        按实况流程拆解为五大成长阶段，并内置<strong>「诡厄巫法（Goety）新手百科」</strong>、<strong>「神化（Apotheosis）打孔/宝石/刷词条全解」</strong>、<strong>「刷怪笼改造速查表」</strong>与<strong>「快速刷经验方案」</strong>。所有彩色高亮词条均支持<strong>悬停/点击查看机制说明</strong>。
+      </p>
+
+      <div class="hero-dashboard">
+        <div class="progress-box">
+          <span class="progress-label"><span class="progress-dot"></span>总攻略进度</span>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <span class="progress-stat" id="progressStat">0 / 0 (0%)</span>
+        </div>
+
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" class="search-input" id="searchInput" placeholder="搜索道具、Boss、聚晶或机制（如：寂灭之星、刷怪笼、重铸）..." />
+          <span class="search-count" id="searchCount"></span>
+          <button class="search-clear" id="searchClear" type="button" title="清空搜索">✕</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">流程章节</div>
+      <ul class="nav-list">
+        <li>
+          <a href="#phase-1" class="active">
+            <span>一、开局与白嫖</span>
+            <span class="nav-meta"><span class="nav-progress" data-phase-nav="phase-1">0/7</span><span class="nav-time">00:00</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="#phase-2">
+            <span>二、成型与仪式</span>
+            <span class="nav-meta"><span class="nav-progress" data-phase-nav="phase-2">0/7</span><span class="nav-time">05:44</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="#phase-3">
+            <span>三、中期与转型</span>
+            <span class="nav-meta"><span class="nav-progress" data-phase-nav="phase-3">0/8</span><span class="nav-time">08:30</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="#phase-4">
+            <span>四、后期与反转</span>
+            <span class="nav-meta"><span class="nav-progress" data-phase-nav="phase-4">0/9</span><span class="nav-time">14:40</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="#phase-5">
+            <span>五、终局毕业表</span>
+            <span class="nav-meta"><span class="nav-time">34:00</span></span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="nav-divider"></div>
+      <div class="sidebar-title">核心机制圣典</div>
+      <ul class="nav-list">
+        <li><a href="#wiki-goety"><span>✦ 诡厄巫法全解</span><span class="nav-time">Goety</span></a></li>
+        <li><a href="#wiki-apotheosis"><span>✦ 神化宝石与词条</span><span class="nav-time">Apoth</span></a></li>
+        <li><a href="#wiki-xp"><span>✦ 经验速刷方案</span><span class="nav-time">XP</span></a></li>
+      </ul>
+
+      <div class="legend">
+        <div class="legend-row"><span class="item">金色</span> 道具/装备</div>
+        <div class="legend-row"><span class="magic">紫色</span> 法术/仪式</div>
+        <div class="legend-row"><span class="boss">红色</span> Boss/敌人</div>
+        <div class="legend-row"><span class="loc">青色</span> 遗迹/维度</div>
+        <div class="legend-tip">✦ 鼠标移至任意彩色词条标签上，即可悬浮弹出详细机制说明。</div>
+      </div>
+    </aside>
+
+    <main class="content">
+
+      <div class="empty-search" id="emptySearch">
+        <strong>未找到匹配的攻略内容</strong>
+        请尝试更换关键词（例如：<code>刷怪笼</code>、<code>灵魂方舟</code>、<code>重铸</code>、<code>灾厄之策</code>），或点击搜索框右侧清空。
+      </div>
+
+      <!-- Phase 1 -->
+      <section class="phase-card" id="phase-1">
+        <div class="phase-header">
+          <div class="phase-title-wrap">
+            <div class="phase-num">壹</div>
+            <h2>开局配置与前期白嫖</h2>
+          </div>
+          <div class="phase-right">
+            <span class="phase-stat-pill" data-phase-pill="phase-1">0 / 7</span>
+            <span class="time-pill">00:00 - 05:44</span>
+          </div>
+        </div>
+
+        <div class="callout gold">
+          <strong>基础设定：</strong>难度选择<strong>困难</strong>，职业选择<strong>狂战士</strong>（若偏爱铁魔法路线，也可按个人习惯选择法师类职业）。
+        </div>
+
+        <div class="step-group">
+          <h3 class="step-heading">1. 利用开局“真实隐身”高效跑图</h3>
+          <ul class="checklist">
+            <li class="check-item">
+              <input type="checkbox" data-id="p1-1" />
+              <div class="check-body">
+                <div class="main-step-text">放下初始房屋，打开任务书，在<strong>「巫术引导」</strong>章节领取初始奖励与 <span class="item" data-mod="FTB任务书" data-tip="任务书「巫术引导」开头白送的结构指南针，右键输入遗迹/结构名称即可直接定位坐标，前期跑图神器。">指南针</span>。</div>
+                <details class="mod-note">
+                  <summary>详细备注：任务书「巫术引导」在哪找？</summary>
+                  <div class="note-content">
+                    <p><span class="mod-tag">FTB任务书</span> 打开背包点击左上角书本图标进入任务书，左侧目录找到<strong>「巫术引导」</strong>（即诡厄巫法 Goety 模组的新手主线）。完成最开头的点击/提交节点即可领到基础物资、结构指南针和前期过渡工具。</p>
+                  </div>
+                </details>
+              </div>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" data-id="p1-2" />
+              <div class="check-body">
+                <div class="main-step-text">
+                  趁开局赠送的长效 <span class="magic" data-mod="整合包机制" data-tip="开局送的新手强效隐身 Buff，即使穿着护甲也不会被绝大多数怪物发现，可直接大摇大摆冲进高危遗迹开箱白嫖！">真实隐身</span>，优先搜刮以下高价值野外结构：
+                  <div class="sub-grid">
+                    <div class="mini-card">
+                      <div class="mini-card-title">铸造厂 & 天堂征服者</div>
+                      前期顺路搜刮基础物资与装备补给。
+                    </div>
+                    <div class="mini-card">
+                      <div class="mini-card-title">繁花之宫</div>
+                      上顶层，调高小地图层数，直接搜刮 <span class="item" data-mod="原版/白嫖" data-tip="1块可分解为9个下界合金锭，繁花之宫顶层可直接白嫖，省去下界苦挖远古残骸。">下界合金块</span>。
+                    </div>
+                    <div class="mini-card">
+                      <div class="mini-card-title">塔楼</div>
+                      拿 <span class="item" data-mod="原版" data-tip="合成末影之眼、定位要塞开启末地传送门的必备材料，塔楼箱子前期产出极丰。">末影珍珠</span>，运气好可开出 <span class="item" data-mod="饰品" data-tip="强力前中期饰品，提供可观的基础面板与战斗加成，塔楼宝箱有概率直接开出。">锻造者宝石</span> 与 <span class="item" data-mod="饰品" data-tip="强力成长型饰品，中期可洗出极品词条，前期在塔楼开到就是大赚。">魔法石英花</span>。
+                    </div>
+                    <div class="mini-card">
+                      <div class="mini-card-title">废弃矿道</div>
+                      收集 <span class="item" data-mod="整合包硬通货" data-tip="用于兑换或合成飞升戒指等前期关键饰品的重要材料，废弃矿道箱子极多。">宝藏碎片</span>、挖紫水晶，用砂轮扒附魔给任务书换的 <span class="item" data-mod="前期工具" data-tip="任务书前期可兑换的高挖掘等级镐子，用砂轮洗遗迹垃圾装备的经验即可快速附魔成型。">幽邃镐</span>。
+                    </div>
+                    <div class="mini-card">
+                      <div class="mini-card-title">烈焰术士 & 要塞</div>
+                      获取烈焰棒，定位并开启末地传送门。
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="step-group">
+          <h3 class="step-heading">2. 搭建满级附魔台与巫法起步</h3>
+          <ul class="checklist">
+            <li class="check-item">
+              <input type="checkbox" data-id="p1-3" />
+              <div class="check-body">
+                <div class="main-step-text"><span class="loc" data-mod="末地结构" data-tip="末地生成的巨型遗迹，夜行者脚下有高阶书架，右手边藏有彩蛋房，是前期搭满级附魔台的捷径。">末地 · 虚空大教堂</span>：在夜行者脚下挖取 <span class="item" data-mod="神化 Apotheosis" data-tip="高阶书架，能大幅拉高神化附魔台的永恒/量化/奥秘数值上限，白嫖几个回家即可附出远超原版的顶级魔咒。">黑曜石书架</span>，并在其右手边寻找彩蛋房；回家摆出满级附魔台。</div>
+              </div>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" data-id="p1-4" />
+              <div class="check-body">
+                <div class="main-step-text"><span class="loc" data-mod="诡厄巫法结构" data-tip="诡厄巫法（Goety）的野外墓穴遗迹，可白嫖核心工作台“诅咒注入器”与顶层的“召集之钟”。">墓穴遗迹</span>：带走 <span class="item" data-mod="诡厄巫法 Goety" data-tip="诡厄巫法核心合成台，用来把普通物品注入诅咒变成魔法材料。注意：必须直接放在刷怪笼的正上方才能工作！">诅咒注入器</span>，顶层拿取 <span class="item" data-mod="诡厄巫法 Goety" data-tip="用于召唤、指挥或集合你拥有的亡灵仆从的道具，顺手拿上备用。">召集之钟</span>。</div>
+              </div>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" data-id="p1-5" />
+              <div class="check-body">
+                <div class="main-step-text"><span class="loc" data-mod="野外遗迹" data-tip="大型城堡结构，从餐桌朝向门口的位置向下挖掘可直通藏有黑暗金属块的密室。">幻象城堡</span>：从餐桌朝向门口的位置往下挖，用精准采集（可找流浪商人换）挖走底部的 <span class="item" data-mod="诡厄巫法 Goety" data-tip="诡厄巫法贯穿前中后期的基础核心金属成品块，直接挖成品能省下海量前期冶炼材料。">黑暗金属块</span>。</div>
+              </div>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" data-id="p1-6" />
+              <div class="check-body">
+                <div class="main-step-text"><span class="loc" data-mod="主世界探索" data-tip="泛指主世界常见的地牢、诡厄小屋等结构，方便顺路收集木材、野生魔杖与刷怪笼。">野外结构</span>：挖取 <span class="item" data-mod="诡厄巫法 Goety" data-tip="诡厄巫法基础魔法木材，制作魔杖、祭坛、魂链等装置的常用基础材料。">阴魂木</span>、拿野生 <span class="item" data-mod="诡厄巫法 Goety" data-tip="施法载体，本身没有攻击技能，必须按快捷键（默认 Z）把各种“聚晶”装进去，才能右键施法。">黑暗魔杖</span>，并用精准采集带一个 <span class="item" data-mod="神化 Apotheosis" data-tip="神化模组允许用精准采集挖走刷怪笼（耗100耐久）！既可给诅咒注入器供能，也能用特定物品改造成无AI极速刷怪/刷魂机。">刷怪笼</span> 回家用于刷灵魂能量与经验。</div>
+                <details class="mod-note" open>
+                  <summary>核心详解：挖刷怪笼的用途 & 神化（Apotheosis）刷怪笼改造速查表</summary>
+                  <div class="note-content">
+                    <p><span class="mod-tag">两大核心用途</span> ① <strong>给诅咒注入器供能</strong>：把诅咒注入器直接放在刷怪笼正上方才能工作；② <strong>全自动刷魂 / 刷经验机</strong>：配合魂链装置自动产灵魂能量，或中期打上「知识的时代」附魔原地一刀上百级。</p>
+                    <p><span class="mod-tag">改造方法</span> 放置刷怪笼后，<strong>手持下方物品直接右键刷怪笼</strong>即可叠加升级（绝大多数属性可重复叠加至上限）。如果想<strong>撤销/逆转某项改造</strong>，只需<strong>副手拿着「下界石英」</strong>，主手再拿对应物品右键即可反转！</p>
+                    <div class="mini-table-wrap">
+                      <table class="mini-table">
+                        <thead>
+                          <tr>
+                            <th>右键物品</th>
+                            <th>改造效果（1.20.1 神化）</th>
+                            <th>实用推荐度</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td><strong>紫颂果</strong></td>
+                            <td><strong>去除怪物 AI（无 AI）</strong>：刷出的怪不会移动、不会打人，原地站桩任你宰割！</td>
+                            <td>⭐⭐⭐ 必装核心</td>
+                          </tr>
+                          <tr>
+                            <td><strong>糖</strong></td>
+                            <td>减小<strong>最小刷怪延迟</strong>（每次 -10 tick，最低 20t = 1秒）</td>
+                            <td>⭐⭐⭐ 极速刷怪</td>
+                          </tr>
+                          <tr>
+                            <td><strong>时钟</strong></td>
+                            <td>减小<strong>最大刷怪延迟</strong>（每次 -10 tick，最低 20t = 1秒）</td>
+                            <td>⭐⭐⭐ 极速刷怪</td>
+                          </tr>
+                          <tr>
+                            <td><strong>发酵蛛眼</strong></td>
+                            <td>增加<strong>单次刷怪数量</strong>（每次 +1 只，最高 16 只/波）</td>
+                            <td>⭐⭐⭐ 大幅提产</td>
+                          </tr>
+                          <tr>
+                            <td><strong>恶魂之泪</strong></td>
+                            <td>提升<strong>附近最大实体上限</strong>（每次 +2 只，最高 32 只）</td>
+                            <td>⭐⭐ 防止卡停</td>
+                          </tr>
+                          <tr>
+                            <td><strong>红石比较器</strong></td>
+                            <td>开启<strong>红石控制</strong>（插个拉杆，拉下才刷怪，随时开关不卡顿）</td>
+                            <td>⭐⭐⭐ 强烈推荐</td>
+                          </tr>
+                          <tr>
+                            <td><strong>灵魂灯笼</strong></td>
+                            <td><strong>无视光照</strong>：大白天或插满火把也能正常刷怪</td>
+                            <td>⭐⭐ 方便建家</td>
+                          </tr>
+                          <tr>
+                            <td><strong>下界之星</strong></td>
+                            <td><strong>无视玩家距离</strong>：人不在家也能持续刷怪（挂机/远程魂链必备）</td>
+                            <td>⭐⭐⭐ 挂机神器</td>
+                          </tr>
+                          <tr>
+                            <td><strong>羊毛 / 龙蛋</strong></td>
+                            <td><strong>羊毛</strong>：怪物静音不吵闹；<strong>龙蛋</strong>：无视生物群系等生成条件</td>
+                            <td>⭐ 按需添加</td>
+                          </tr>
+                          <tr>
+                            <td><strong>怪物刷怪蛋</strong></td>
+                            <td>直接更换刷怪笼刷出的生物种类（武器附魔<strong>「捕获」</strong>可概率打出怪物的刷怪蛋）</td>
+                            <td>⭐⭐ 定制怪物</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <p style="font-size:12px; color:var(--text-muted);">提示：游戏内在 JEI 搜索「刷怪笼」并按 <code>U</code> 键，即可查看当前整合包确切生效的所有改造配方与数值上限。</p>
+                  </div>
+                </details>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="step-group">
+          <h3 class="step-heading">3. 地狱基岩上层 · 绯红教堂</h3>
+          <ul class="checklist">
+            <li class="check-item">
+              <input type="checkbox" data-id="p1-7" />
+              <div class="check-body">
+                <div class="main-step-text">进入彩蛋房（注意先将怪物堵在门外），在后方木桶拿 <span class="item" data-mod="诡厄巫法 Goety" data-tip="稀有高阶魔法材料，中期用于合成高级附魔台，后期用于制作强力法术“凋灵寂灭聚晶”。">寂灭之星</span>，并获取一个 <span class="item" data-mod="诡厄巫法 Goety" data-tip="相当于你的“随身充电宝/蓝条”，魔杖施法会消耗图腾里的灵魂能量。直接白嫖满能量的能省去前期漫长攒蓝过程。">满能量灵魂图腾</span>。</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Phase 2 -->
+      <section class="phase-card" id="phase-2">
+        <div class="phase-header">
+          <div class="phase-title-wrap">
+            <div class="phase-num">贰</div>
+            <h2>前期成型与仪式过渡</h2>
+          </div>
+          <div class="phase-right">
+            <span class="phase-stat-pill" data-phase-pill="phase-2">0 / 7</span>
+            <span class="time-pill">05:44 - 08:30</span>
+          </div>
+        </div>
+
+        <div class="step-group">
+          <h3 class="step-heading">1. 怨魄套与灵魂续航</h3>
+          <ul class="checklist">
+            <li class="check-item">
+              <input type="checkbox" data-id="p2-1" />
+              <div class="check-body">
+                <div class="main-step-text">回家制作 <span class="magic" data-mod="诡厄巫法 Goety" data-tip="前期极强的攻击型法术核心！装进黑暗魔杖后可发射高伤持续腐化射线/弹幕，射程远、清怪快，前期逃课神器。">腐化聚晶</span>，前往 <span class="loc" data-mod="深暗之域" data-tip="原版深暗之域的远古城市，宝箱富含珍稀物资，配合腐化聚晶跑刀搜刮效率极高。">古城</span> 跑刀，配合任务送的 5 个尖啸体直接做出 <span class="item" data-mod="诡厄巫法 Goety" data-tip="前期性价比极高的过渡防具，属性扎实且自带巫法加成，穿齐后基本告别前期暴毙。">怨魄套</span>。</div>
+              </div>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" data-id="p2-2" />
+              <div class="check-body">
+                <div class="main-step-text">制作 <span class="item" data-mod="诡厄巫法 Goety" data-tip="你的“云端无限蓝库”！右键绑定后，你在任何维度使用魔杖或饰品消耗灵魂能量，都会直接从家里的方舟远程扣除。">灵魂方舟</span>，搭建经典 <span class="magic" data-mod="诡厄巫法 Goety" data-tip="利用带回家的刷怪笼自动刷怪并处死，把怪物死亡掉落的灵魂能量源源不断充进灵魂方舟，实现永久无限蓝量。">魂链装置</span> 实现灵魂能量自给自足。</div>
+              </div>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" data-id="p2-3" />
+              <div class="check-body">
+                <div class="main-step-text">用宝藏碎片合成 <span class="item" data-mod="饰品" data-tip="提供前期飞行/强力机动能力的饰品，用废弃矿道收集的宝藏碎片合成。">飞升戒指</span>，在商店兑换 <span class="item" data-mod="饰品" data-tip="在整合包任务商店兑换的飞行饰品，大幅提升跑图探索与空中风筝 Boss 的灵活性。">飞升之翼</span>，并做出 <span class="magic" data-mod="诡厄巫法 Goety" data-tip="功能型减益法术核心，命中敌人可施加虚弱等 Debuff，大幅降低高伤害 Boss 的秒人能力。">弱化聚晶</span>。</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="step-group">
+          <h3 class="step-heading">2. 寒冷仪式与末地仪式</h3>
+          <ul class="checklist">
+            <li class="check-item">
+              <input type="checkbox" data-id="p2-4" />
+              <div class="check-body">
+                <div class="main-step-text">去灯塔挖红石灯，摆出 <span class="magic" data-mod="诡厄巫法 Goety" data-tip="黑暗祭坛仪式之一：在祭坛周围摆放特定数量的冰块、雪块、红石灯等方块（具体数量查 JEI）即可召唤霜冻巨兽。">寒冷仪式</span> 击杀两只 <span class="boss" data-mod="阶段 Boss" data-tip="通过寒冷仪式召唤的冰系 Boss，击杀后可换取忘却冰晶以合成寒季之花。">霜冻巨兽</span>，换取 <span class="item" data-mod="仪式材料" data-tip="击败霜冻巨兽换取的寒冰核心材料，用于合成强力道具“寒季之花”。">忘却冰晶</span> 做出 <span class="item" data-mod="强力饰品" data-tip="前中期强力属性与魔法增益道具，过渡阶段战力提升显著。">寒季之花</span>。</div>
+              </div>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" data-id="p2-5" />
+              <div class="check-body">
+                <div class="main-step-text">摆出 <span class="magic" data-mod="诡厄巫法 Goety" data-tip="诡厄巫法的高阶祭坛仪式，配合末地城探索收集龙首与龙息，解锁进阶法术聚晶。">末地仪式</span> 搜刮末地城，拿龙首、接龙息，合成 <span class="magic" data-mod="诡厄巫法 Goety" data-tip="进阶输出与破甲型法术核心，伤害倍率高于前期腐化聚晶，适合清理中期高护甲敌人。">撕裂聚晶</span>。</div>
+              </div>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" data-id="p2-6" />
+              <div class="check-body">
+                <div class="main-step-text">摆出第 10 天赠送的 <span class="item" data-mod="任务奖励" data-tip="生存第 10 天赠送的特殊功能道具，摆放后可用于刷取玄化硬币。">高级龙床</span>，刷 <span class="item" data-mod="整合包货币" data-tip="任务商店的专属硬通货，用来直接购买机械融合砧、传送门珍珠以及各类难找的 Boss 召唤物。">玄化硬币</span>，为下界要塞传送门做准备。</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="step-group">
+          <h3 class="step-heading">3. 实现无限绿宝石（核心技巧）</h3>
+          <div class="callout">
+            <strong>核心经济突破：</strong>在 <span class="loc" data-mod="主世界遗迹" data-tip="灾厄村民聚居的大型木质建筑，刷取幸运币以及遭遇启灵师的地点。">林地府邸</span> 击杀灾厄村民（注意：<span class="boss" data-mod="灾厄 Boss" data-tip="强力灾厄系 Boss，免疫魔法伤害！遇到时请切换近战/物理武器应对。">启灵师</span> 不受魔法伤害）刷出 <span class="item" data-mod="经济神器" data-tip="饰品效果为“攻击生物有概率掉落绿宝石”。因为测伤假人被判定为打不死的实体，戴着它狂砍假人即可原地实现绿宝石自由！">幸运币</span>。佩戴幸运币并用高攻速武器持续攻击<strong>假人</strong>，即可实现绿宝石自由。
+          </div>
+          <ul class="checklist">
+            <li class="check-item">
+              <input type="checkbox" data-id="p2-7" />
+              <div class="check-body">
+                <div class="main-step-text">刷出 <span class="item" data-mod="经济神器" data-tip="击杀灾厄村民掉落。佩戴后狂打假人即可无限刷绿宝石，轻松买空商店与村民。">幸运币</span> 并打假人积累大量绿宝石。</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Phase 3 -->
+      <section class="phase-card" id="phase-3">
+        <div class="phase-header">
+          <div class="phase-title-wrap">
+            <div class="phase-num">叁</div>
+            <h2>中期发育与近战转型</h2>
+          </div>
+          <div class="phase-right">
+            <span class="phase-stat-pill" data-phase-pill="phase-3">0 / 8</span>
+            <span class="time-pill">08:30 - 14:40</span>
+          </div>
+        </div>
+
+        <div class="step-group">
+          <h3 class="step-heading">1. 饰品与基础装备升级</h3>
+          <ul class="checklist">
+            <li class="check-item">
+              <input type="checkbox" data-id="p3-1" />
+              <div class="check-body">
+                <div class="main-step-text">用绿宝石批量兑换并合成 <span class="item" data-mod="泰拉饰品" data-tip="源自泰拉瑞亚概念的合成系强力饰品，用无限绿宝石批量兑换底材合成，大幅叠加攻防与机动属性。">泰拉饰品</span>，做出 <span class="item" data-mod="中期饰品" data-tip="中期核心饰品之一，提供全面属性增益，可配合强化附魔进一步提升战力。">古代饰品护符</span>；刷高等级精英怪并强化饰品附魔。</div>
+              </div>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" data-id="p3-2" />
+              <div class="check-body">
+                <div class="main-step-text">制作 <span class="item" data-mod="多功能工具" data-tip="集镐、斧、铲等多种挖掘功能于一体的高效工具，极大解放快捷栏空间。">万能工具</span> 与 <span class="item" data-mod="近战底材" data-tip="中期近战转型的核心底材剑，后期可进阶打造成“法力共鸣的下界剑”并打满星月传奇词条。">下界剑</span>；用寂灭之星做出 <span class="item" data-mod="高阶附魔" data-tip="消耗寂灭之星制作的顶级附魔设施，轻松为全身装备打满超越原版上限的高阶魔咒。">高级附魔台</span>，给全身装备打满附魔。</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="step-group">
+          <h3 class="step-heading">2. 千咒体系与重铸起步</h3>
+          <ul class="checklist">
+            <li class="check-item">
+              <input type="checkbox" data-id="p3-3" />
+              <div class="check-body">
+                <div class="main-step-text">前往末地挖掘 <span class="item" data-mod="高阶矿石" data-tip="末地生成的稀有高阶矿石，合成千咒卷轴与后期多件毕业装备的必备材料。">以太矿石</span>（路过强化 Boss 顺手清理），合成 <span class="item" data-mod="神秘遗物" data-tip="核心增伤饰品！你身上穿戴的装备每带有 1 条“诅咒附魔”（如绑定/消失诅咒），就会按百分比大幅提升攻击与属性！">千咒卷轴</span> 并开始叠诅咒。</div>
+              </div>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" data-id="p3-4" />
+              <div class="check-body">
+                <div class="main-step-text">在商店购买 <span class="item" data-mod="神化/合成" data-tip="可在任务商店直接用玄化硬币购买的核心工作台，用于装备重铸、宝石镶嵌与高阶融合。">机械融合砧</span>，重铸装备并镶嵌 <span class="item" data-mod="神化 Apotheosis" data-tip="高阶镶嵌宝石，镶入重铸出的装备宝石孔后可提供巨额全属性与暴击/生命加成。">王室宝石</span>；给 <span class="item" data-mod="成长饰品" data-tip="前期塔楼可开出的强力饰品，中期通过重铸/洗练刷出极品词条后战力飙升。">魔法石英花</span> 洗出优质属性，做出 <span class="item" data-mod="契约饰品" data-tip="中后期关键机制道具，为后续诅咒体系与高难 Boss 战提供核心属性支撑。">倒转之契</span>。</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="step-group">
+          <h3 class="step-heading">3. 解锁终端与阶段 Boss</h3>
+          <ul class="checklist">
+            <li class="check-item">
+              <input type="checkbox" data-id="p3-5" />
+              <div class="check-body">
+                <div class="main-step-text">击杀 <span class="boss" data-mod="原版 Boss" data-tip="末地原版 Boss，在本整合包中击败它后可解锁“随时随地打开终端”的便捷功能。">末影龙</span>，解锁随时随地打开终端的功能。</div>
+              </div>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" data-id="p3-6" />
+              <div class="check-body">
+                <div class="main-step-text">古遗物搭配 <strong>三赌徒 + 二法师</strong>，再战 <span class="boss" data-mod="灾厄 Boss" data-tip="免疫魔法伤害的强力灾厄 Boss，搭配“三赌徒+二法师”古遗物羁绊后即可轻松拿下。">启灵师</span>，换取并击杀 <span class="boss" data-mod="灾厄 Boss" data-tip="中期高血量灾厄系 Boss，击杀后推进灾厄线进度并获取丰厚战利品。">灾厄教父</span>。</div>
+              </div>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" data-id="p3-7" />
+              <div class="check-body">
+                <div class="main-step-text">连刷 10 只 <span class="boss" data-mod="原版 Boss" data-tip="原版经典 Boss，本整合包中连刷 10 只可稳定刷出稀有的寂灭之星。">凋灵</span> 爆出寂灭之星，制作 <span class="magic" data-mod="诡厄巫法 Goety" data-tip="消耗寂灭之星制作的强力高阶法术聚晶，拥有极强的爆发伤害与清场能力。">凋灵寂灭聚晶</span>。</div>
+              </div>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" data-id="p3-8" />
+              <div class="check-body">
+                <div class="main-step-text">挑战 <span class="loc" data-mod="灾变遗迹" data-tip="灾变（Cataclysm）模组的高难 Boss 专属遗迹，斯库拉的所在地。">卫城</span> · <span class="boss" data-mod="灾变 Boss" data-tip="卫城守护 Boss，伤害极高容易秒人，建议先砍樱花树补齐饰品后再战。">斯库拉</span>（若战力不足，先砍樱花树拿 <span class="item" data-mod="合成材料" data-tip="砍伐樱花树获取的特殊材料，用于补做诡厄大师徽章、猎人勋章等一批中期关键饰品。">樱花碎片</span> 补做饰品：诡厄大师徽章、猎人勋章、千咒卷轴、锻造者宝石、星界徽章等，再完成击杀）。</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Phase 4 -->
+      <section class="phase-card" id="phase-4">
+        <div class="phase-header">
+          <div class="phase-title-wrap">
+            <div class="phase-num">肆</div>
+            <h2>后期毕业与反转灾厄之策</h2>
+          </div>
+          <div class="phase-right">
+            <span class="phase-stat-pill" data-phase-pill="phase-4">0 / 9</span>
+            <span class="time-pill">14:40 - 22:00</span>
+          </div>
+        </div>
+
+        <div class="step-group">
+          <h3 class="step-heading">1. 进阶聚晶与传送门挑战</h3>
+          <ul class="checklist">
+            <li class="check-item">
+              <input type="checkbox" data-id="p4-1" />
+              <div class="check-body">
+                <div class="main-step-text">制作 <span class="item" data-mod="高阶契约" data-tip="后期关键契约道具，解锁或强化暗夜与高阶巫法相关能力。">暗夜契约</span>；击败 <span class="boss" data-mod="诡厄 Boss" data-tip="亡灵系高阶 Boss，击杀后可获取材料制作强力的鬼魂聚晶。">凋灵死灵法师</span> 做出 <span class="magic" data-mod="诡厄巫法 Goety" data-tip="击败凋灵死灵法师后解锁的进阶法术聚晶，提供强力亡灵系输出与辅助效果。">鬼魂聚晶</span>；击杀坎普斯仆从做出 <span class="magic" data-mod="诡厄巫法 Goety" data-tip="击杀坎普斯仆从后制作的高阶冰系法术核心，兼具高额冰伤与强控能力。">绝对零度聚晶</span>。</div>
+              </div>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" data-id="p4-2" />
+              <div class="check-body">
+                <div class="main-step-text">打通 <span class="loc" data-mod="永恒之门 Gateways" data-tip="使用传送门珍珠在空地激活的限时多波次刷怪挑战，扛住所有波次后必掉地狱护符与大量稀有材料。">下界要塞传送门</span> 刷出 <span class="item" data-mod="毕业过渡饰品" data-tip="通关下界要塞传送门获取的强力下界/火焰系饰品，大幅提升后期生存与输出。">地狱护符</span>，挑战 <span class="loc" data-mod="永恒之门 Gateways" data-tip="高难度多波次刷怪传送门，产出大量后期传说重铸材料与海量经验。">无尽炼狱传送门</span>。</div>
+              </div>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" data-id="p4-3" />
+              <div class="check-body">
+                <div class="main-step-text">对装备进行 <strong>传说重铸</strong> 并用强化台拉满词条；刷 <span class="item" data-mod="后期材料" data-tip="后期刷取的关键挑战掉落物，用来将古遗物等级升满，并产出生命刻石板与幸运立方。">灾厄降幅</span>，将 <strong>古遗物等级升满</strong>。</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="step-group">
+          <h3 class="step-heading">2. 反转《灾厄之策》全部诅咒（核心质变）</h3>
+          <div class="callout">
+            <strong>后期质变核心：</strong><span class="item" data-mod="终极饰品" data-tip="类似“七咒之戒”的终极双刃剑饰品！默认自带多条致命负面诅咒，但集齐各类刻石板后，可将所有诅咒全部反转为逆天正面增益！">灾厄之策</span> 自带多条极度致命的负面诅咒，直接戴上会非常折磨；但只要集齐对应的<strong>各类刻石板</strong>，就能把这些负面诅咒<strong>全部反转为逆天的正面增益</strong>，战力直接飞升！
+          </div>
+          <ul class="checklist">
+            <li class="check-item">
+              <input type="checkbox" data-id="p4-4" />
+              <div class="check-body">
+                <div class="main-step-text">寻找 <span class="loc" data-mod="特殊群系" data-tip="火山地形生成的特殊地下生态群系，寻找制作真理刻石板所需资源的地点。">原始洞穴</span>（火山地形），制作 <span class="item" data-mod="反转石板" data-tip="反转《灾厄之策》诅咒的首块核心石板，做出后即可正式佩戴灾厄之策。">真理刻石板</span>，此时可正式佩戴 <span class="item" data-mod="终极饰品" data-tip="配合刻石板将致命诅咒反转为逆天增益的毕业核心饰品。">灾厄之策</span>。</div>
+              </div>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" data-id="p4-5" />
+              <div class="check-body">
+                <div class="main-step-text">继续刷灾厄降幅获取 <span class="item" data-mod="反转石板" data-tip="反转灾厄之策中与生命/生存相关负面诅咒的关键刻石板。">生命刻石板</span> 与 <span class="item" data-mod="强力饰品" data-tip="刷灾厄降幅获取的高阶幸运与掉落增益饰品/核心材料。">幸运立方</span>，陆续做出 <span class="item" data-mod="反转石板" data-tip="灾厄之策的进阶反转石板之一，消除负面惩罚并转化为高额面板。">始源刻石板</span>、<span class="item" data-mod="反转石板" data-tip="灾厄之策的进阶反转石板之一，进一步放大正面增益效果。">欲望刻石板</span>。</div>
+              </div>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" data-id="p4-6" />
+              <div class="check-body">
+                <div class="main-step-text">顺手击败 <span class="boss" data-mod="灾变 Boss" data-tip="灾变模组高血量高伤 Boss，击败后可补齐反转灾厄之策所需的刻石板材料。">末影傀儡</span> 与 <span class="boss" data-mod="灾变 Boss" data-tip="强力海洋/灾变系 Boss，击败后补齐最后一块刻石板，彻底完成灾厄之策全反转。">碎船兽</span>，补齐最后两种刻石板，将《灾厄之策》的<strong>全部诅咒反转为强力增益</strong>。</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="step-group">
+          <h3 class="step-heading">3. 清理灾变 Boss 与终局前置</h3>
+          <ul class="checklist">
+            <li class="check-item">
+              <input type="checkbox" data-id="p4-7" />
+              <div class="check-body">
+                <div class="main-step-text">制作 <span class="item" data-mod="毕业饰品" data-tip="后期顶级功能与属性饰品，终局毕业饰品栏核心组件之一。">太阳磁铁</span>、<span class="item" data-mod="毕业生存" data-tip="源自泰拉瑞亚概念的毕业防异常饰品！免疫中毒、凋零、失明、缓慢等绝大多数 Debuff，打终局 Boss 必备。">十字章护盾</span>、<span class="item" data-mod="毕业饰品" data-tip="后期强力输出与属性增益饰品，进一步拉高爆发上限。">地灵之怒</span>，并给装备打满 <span class="magic" data-mod="顶级附魔" data-tip="本整合包后期顶级附魔体系，提供远超原版与常规神化上限的保护、增伤及传奇词条。">星月附魔</span>。</div>
+              </div>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" data-id="p4-8" />
+              <div class="check-body">
+                <div class="main-step-text">击败 <span class="boss" data-mod="灾变 Boss" data-tip="灾变模组深海终极巨兽 Boss，击杀后可换取强力饰品“海洋意志”。">利维坦</span> 换取 <span class="item" data-mod="毕业饰品" data-tip="击败利维坦换取的顶级水系与全能增益饰品。">海洋意志</span>；去沙漠/丛林神庙找 <span class="item" data-mod="探索目标" data-tip="分布在沙漠或丛林神庙中的稀有结构道具，终局前置探索目标之一。">天使之柱</span>，补挖以太矿，横扫剩余灾变 Boss。</div>
+              </div>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" data-id="p4-9" />
+              <div class="check-body">
+                <div class="main-step-text">制作 <span class="item" data-mod="终局前置" data-tip="终局前置阶段制作的高阶神秘道具，解锁最终 Boss 挑战链路。">魔方/立方</span>，刷取 <span class="item" data-mod="终局前置" data-tip="终局前刷取的高阶法典道具，用于完成最终 Boss 前置条件。">炼狱魔典</span> 并收集 <span class="item" data-mod="终局前置" data-tip="终局前置需要收集/击败的关键目标，集齐后即可开启最终决战。">使徒</span>，完成全部前置任务后开启最终决战（23:00 - 34:00）。</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Phase 5 -->
+      <section class="phase-card" id="phase-5">
+        <div class="phase-header">
+          <div class="phase-title-wrap">
+            <div class="phase-num">伍</div>
+            <h2>终局毕业装备与饰品参考</h2>
+          </div>
+          <div class="phase-right">
+            <span class="time-pill">34:00 - 35:47</span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="main-table">
+            <thead>
+              <tr>
+                <th>部位 / 类别</th>
+                <th>毕业配置</th>
+                <th>核心词条 / 附魔与细节</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="cat-tag">毕业护甲</span></td>
+                <td><span class="item" data-mod="终局毕业" data-tip="终局毕业护甲套装，叠满星月附魔、神化宝石与诅咒附魔后攻防一体。">神启圣套</span><br /><small style="color:var(--text-muted)">头盔 / 胸甲 / 护腿 / 靴子</small></td>
+                <td>叠满 <span class="magic" data-mod="顶级附魔" data-tip="整合包后期顶级附魔体系，大幅突破原版附魔上限。">星月附魔</span>、保护 VIII、坚甲 / 爆裂 / 荆棘；镶嵌神化暴击、韧性与最大生命值宝石；故意打上绑定/消失等诅咒吃满千咒卷轴加成。</td>
+              </tr>
+              <tr>
+                <td><span class="cat-tag">主手武器</span></td>
+                <td><span class="item" data-mod="终局毕业" data-tip="终局毕业主手武器（Valettem），可注入多门高阶法术并镶嵌神化暴击宝石。">神启武器</span> <code>Valettem</code></td>
+                <td>注入法术：<strong>追命之矛 10、火球术 5、灭世之羽 1</strong>；镶嵌神化暴击率与暴击伤害宝石。</td>
+              </tr>
+              <tr>
+                <td><span class="cat-tag">副手 / 切换</span></td>
+                <td><span class="item" data-mod="毕业武器" data-tip="由下界剑进阶打造的毕业级近战切换武器，打满星月传奇词条后伤害极度恐怖。">法力共鸣的下界剑（无敌）</span><br /><span class="item" data-mod="毕业法杖" data-tip="副手/切换法杖，核心作用是触发 4/5 套装联动效果以最大化输出。">霜花法杖</span></td>
+                <td>下界剑打满星月【传奇】腐创、秘法、破甲、潜影、利刃等词条；霜花法杖触发 4/5 套装联动。</td>
+              </tr>
+              <tr>
+                <td><span class="cat-tag">核心饰品</span></td>
+                <td><span class="item" data-mod="神秘遗物" data-tip="每条装备诅咒提供百分比增伤的核心饰品。">千咒卷轴</span> + <span class="item" data-mod="终极饰品" data-tip="全刻石板反转后的完全体灾厄之策，提供海量逆天正面增益。">灾厄之策（全反转）</span></td>
+                <td>配合 <span class="item" data-mod="毕业饰品" data-tip="对 Boss 与精英怪提供高额伤害加成的增伤勋章。">怪物猎人勋章</span>、<span class="item" data-mod="毕业饰品" data-tip="保证高强度终局战斗中能量与技能循环的核心护符。">能量护符</span>、<span class="item" data-mod="毕业饰品" data-tip="终局毕业饰品组件之一，提供稀有属性加成。">神秘碎片</span>、<span class="item" data-mod="毕业生存" data-tip="免疫绝大多数负面异常状态，打终局 Boss 必备。">十字章护盾</span>、<span class="item" data-mod="毕业饰品" data-tip="后期顶级功能与属性饰品。">太阳磁铁</span>。</td>
+              </tr>
+              <tr>
+                <td><span class="cat-tag">塔罗牌组</span></td>
+                <td><span class="item" data-mod="塔罗牌" data-tip="集齐命运之轮、女帝、正义等全套塔罗牌，放在背包或饰品栏即可生效海量被动增益。">满编塔罗牌组</span></td>
+                <td>携带 <strong>命运之轮</strong>（全属性）、<strong>女帝</strong>、<strong>正义</strong>（反伤）等全套增益牌（放在饰品栏或背包即可生效）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Special Wiki 1: Goety -->
+      <section class="phase-card special" id="wiki-goety">
+        <div class="phase-header">
+          <div class="phase-title-wrap">
+            <div class="phase-num">✦</div>
+            <h2>新手专题：诡厄巫法（Goety）核心机制全解</h2>
+          </div>
+          <div class="phase-right">
+            <span class="time-pill">必看入门百科</span>
+          </div>
+        </div>
+
+        <div class="callout cyan">
+          <strong>一句话看懂诡厄巫法：</strong>它是一个以<strong>「灵魂能量」为蓝条</strong>、以<strong>「魔杖 + 聚晶」为技能</strong>、以<strong>「诅咒注入器 + 黑暗祭坛仪式」为合成方式</strong>的暗黑魔法大模组。遇到不懂的配方，随时在背包里打开官方指南书 <strong>《黑暗之书》</strong> 或用 JEI 按 <code>R</code> / <code>U</code> 查询。
+        </div>
+
+        <div class="wiki-grid">
+          <div class="wiki-card">
+            <div class="wiki-card-head">
+              <span class="wiki-card-title">1. 灵魂能量（蓝条）怎么管？</span>
+              <span class="wiki-card-tag">核心续航</span>
+            </div>
+            <ul>
+              <li><strong>前期（灵魂图腾）</strong>：放在背包/饰品栏里，击杀怪物自动吸魂充能，施法直接扣里面的蓝。去绯红教堂白嫖一个满能量的最省事。</li>
+              <li><strong>中后期（灵魂方舟）</strong>：相当于“云端银行”。右键绑定后，你无论在主世界、下界还是末地，施法都<strong>直接扣家里的灵魂方舟</strong>（记得在方舟所在区块开 FTB 强加载）。</li>
+              <li><strong>魂链自动充能</strong>：用<strong>灵魂吸收器</strong> + 改造后的无AI刷怪笼（或红石/岩浆处死）持续杀怪，把灵魂能量自动灌进方舟，从此彻底告别缺蓝。</li>
+            </ul>
+          </div>
+
+          <div class="wiki-card">
+            <div class="wiki-card-head">
+              <span class="wiki-card-title">2. 魔杖、聚晶与聚晶袋怎么用？</span>
+              <span class="wiki-card-tag">施法操作</span>
+            </div>
+            <ul>
+              <li><strong>魔杖只是枪，聚晶才是子弹</strong>：手拿<strong>黑暗魔杖</strong>，按切换键（默认 <code>Z</code>，冲突可在按键设置搜 Goety 修改）打开槽位把聚晶放进去，右键即可施法。</li>
+              <li><strong>聚晶袋（Focus Bag）</strong>：强烈建议前期做一个，装进饰品栏或背包后，可以存放十几个聚晶，按 <code>Z</code> 随时轮盘秒切不同法术（比如打怪用腐化/撕裂，打Boss补弱化）。</li>
+              <li><strong>魔杖附魔</strong>：可以给魔杖附<strong>灵魂虹吸、节能、力量、范围</strong>等诡厄专属附魔，伤害和续航翻倍。</li>
+            </ul>
+          </div>
+
+          <div class="wiki-card">
+            <div class="wiki-card-head">
+              <span class="wiki-card-title">3. 诅咒注入器为什么不工作？</span>
+              <span class="wiki-card-tag">高频踩坑</span>
+            </div>
+            <ul>
+              <li><strong>唯一硬性条件</strong>：诅咒注入器<strong>必须直接摆在「刷怪笼」的正上方一格</strong>才会启动（刷怪笼不需要真的刷出怪，插满火把或改了红石关掉也照样能供能）。</li>
+              <li><strong>使用方法</strong>：手持材料右键放上去，冒出紫黑色粒子就是在注入，等几秒变身完成后右键取下即可。</li>
+              <li><strong>漏斗自动化</strong>：可以接漏斗自动输入和输出，批量做材料非常省手。</li>
+            </ul>
+          </div>
+
+          <div class="wiki-card">
+            <div class="wiki-card-head">
+              <span class="wiki-card-title">4. 黑暗祭坛仪式启动失败排查</span>
+              <span class="wiki-card-tag">仪式核心</span>
+            </div>
+            <ul>
+              <li><strong>基础摆法</strong>：中间放<strong>黑暗祭坛</strong>（下方或旁边接好充满蓝的<strong>诅咒之笼</strong>，放进灵魂图腾/方舟供能），周围 8 格范围内随意摆放若干<strong>暗影基座</strong>，放上配方材料，最后把中心物品放祭坛上右键激活。</li>
+              <li><strong>环境方块要求</strong>：不同仪式要求在祭坛周围 <strong>16×16×16</strong> 范围内存在特定方块（见下方速查表），缺一个都点不着！</li>
+              <li><strong>排查三步</strong>：① 诅咒之笼里蓝够不够？② 祭坛和基座材料放对没？③ 周围环境方块数量够不够？</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-group">
+          <h3 class="step-heading">常见黑暗祭坛仪式环境要求速查</h3>
+          <div class="mini-table-wrap">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>仪式类型</th>
+                  <th>常见用途</th>
+                  <th>周围 16 格内所需环境方块（核心代表）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>魔法仪式（Magic）</strong></td>
+                  <td>基础聚晶、灵魂方舟、魔杖进阶</td>
+                  <td>书架（×16）、附魔台（×1）、讲台（×1）</td>
+                </tr>
+                <tr>
+                  <td><strong>锻造仪式（Forge）</strong></td>
+                  <td>怨魄套、黑暗金属高阶装备</td>
+                  <td>熔岩（×1）、高炉/熔炉（×2）、铁砧（×1）、炼药锅</td>
+                </tr>
+                <tr>
+                  <td><strong>死灵仪式（Necroturgy）</strong></td>
+                  <td>亡灵仆从、凋灵死灵法师相关</td>
+                  <td>仅限<strong>夜晚</strong>启动；需要花盆、骷髅头、雕刻石砖等</td>
+                </tr>
+                <tr>
+                  <td><strong>寒冷仪式（Frost）</strong></td>
+                  <td>召唤霜冻巨兽、制作寒季之花</td>
+                  <td>冰/浮冰/蓝冰（×16）、雪块（×8）、红石灯等（灯塔白嫖）</td>
+                </tr>
+                <tr>
+                  <td><strong>末地仪式（End）</strong></td>
+                  <td>撕裂聚晶、末地高阶道具</td>
+                  <td>末地石砖、紫珀块、末地烛等末地建筑方块</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:12.5px; color:var(--text-muted); margin-top:6px;">注：具体每种仪式的精确方块种类与数量，请在游戏内用 JEI 查该物品配方，把鼠标悬停在仪式图标上会直接列出完整清单。</p>
+        </div>
+      </section>
+
+      <!-- Special Wiki 2: Apotheosis Gear, Sockets, Gems & Affixes -->
+      <section class="phase-card special" id="wiki-apotheosis">
+        <div class="phase-header">
+          <div class="phase-title-wrap">
+            <div class="phase-num">❖</div>
+            <h2>新手专题：神化（Apotheosis）打孔、宝石与刷词条全解</h2>
+          </div>
+          <div class="phase-right">
+            <span class="time-pill">装备毕业核心</span>
+          </div>
+        </div>
+
+        <div class="callout cyan">
+          <strong>一句话理清神化装备养成流：</strong>先用<strong>铁砧砸宝石</strong>拿第一批<strong>宝石粉</strong> → 做<strong>回收台</strong>拆垃圾装攒<strong>稀有度材料</strong> → 用<strong>重铸台</strong>洗出橙色神话词条 → 用<strong>强化台</strong>单条拉满或换掉废词条 → 最后在<strong>锻造台</strong>打孔并镶嵌在<strong>宝石切割台</strong>合成的完美宝石。
+        </div>
+
+        <div class="wiki-grid">
+          <div class="wiki-card">
+            <div class="wiki-card-head">
+              <span class="wiki-card-title">1. 起步材料：宝石粉与稀有度材料</span>
+              <span class="wiki-card-tag">必做前置</span>
+            </div>
+            <ul>
+              <li><strong>获取第一份宝石粉</strong>：按 <code>Q</code> 把任意低级神化宝石扔在地上，在它正上方放一个<strong>铁砧</strong>砸下来，即可压碎变成 <span class="item" data-mod="神化 Apotheosis" data-tip="神化系统最核心的基础粉末，用于合成回收台、宝石融合板岩、各类印记以及升级宝石。">宝石粉</span>（推荐只砸最常见的「碎裂」宝石）。</li>
+              <li><strong>回收台（Salvaging Table）</strong>：有了第一批宝石粉后立刻合成回收台。以后多余的宝石直接放回收台分解，<strong>品质越高产出宝石粉越多</strong>（碎裂 1~2 个，完美 5~10 个）。</li>
+              <li><strong>分解装备拿稀有度材料</strong>：把打怪掉的垃圾词条装放进回收台，可拆出对应颜色的稀有度材料：普通（神秘废铁）→ 罕见（陈旧布匹）→ 稀有（发光水晶碎片）→ 史诗（玄奥沙）→ <strong>神话（神铸珍珠）</strong>。</li>
+            </ul>
+          </div>
+
+          <div class="wiki-card">
+            <div class="wiki-card-head">
+              <span class="wiki-card-title">2. 装备打孔、镶嵌与安全拆宝石</span>
+              <span class="wiki-card-tag">锻造台操作</span>
+            </div>
+            <ul>
+              <li><strong>手动打孔</strong>：在原版<strong>锻造台</strong>中，放入目标装备 + <span class="item" data-mod="神化 Apotheosis" data-tip="在锻造台给装备增加 1 个空宝石孔，普通镶孔印记最多开到 3 个孔。">镶孔印记</span> 可增加 1 个空孔（最多 <strong>3 孔</strong>）；使用 <span class="item" data-mod="神化 Apotheosis" data-tip="高阶打孔印记，在锻造台使用可为装备解锁第 4 个宝石孔。">超级镶孔印记</span> 可解锁<strong>第 4 个孔</strong>。</li>
+              <li><strong>镶嵌宝石</strong>：在<strong>锻造台</strong>放入带空孔的装备 + 对应部位的宝石即可装上。注意标有红字<strong>「唯一（Unique）」</strong>的宝石，同一件装备上只能镶嵌 1 颗。</li>
+              <li><strong>安全拆宝石</strong>：在<strong>锻造台</strong>放入装备 + <span class="item" data-mod="神化 Apotheosis" data-tip="在锻造台一次性无损取出装备上的全部宝石，装备本身（含空孔、附魔、词条）与宝石均完整保留，印记消耗。">撤回印记</span>，会<strong>一次性无损取出该装备上所有宝石</strong>并退回背包（无法只拆单颗；切忌直接把带宝石的装备放回收台，那样会连宝石一起销毁）。</li>
+            </ul>
+          </div>
+
+          <div class="wiki-card">
+            <div class="wiki-card-head">
+              <span class="wiki-card-title">3. 整体刷词条：重铸台（Reforging）</span>
+              <span class="wiki-card-tag">洗品质/词条</span>
+            </div>
+            <ul>
+              <li><strong>两种重铸台</strong>：<strong>简易重铸台</strong>最高只能洗到<strong>蓝色（稀有）</strong>；升级成<strong>完整重铸台</strong>后可洗到<strong>紫色（史诗）</strong>与最高级<strong>橙色（神话）</strong>（连无词条的白板装备也能直接重铸成神话装）。</li>
+              <li><strong>放入材料</strong>：中间放装备，左上放对应颜色的<strong>稀有度材料</strong>（决定产出品质），右下放燃料 <span class="item" data-mod="神化 Apotheosis" data-tip="1.20.1+ 神化重铸台的专属燃料（替代了旧版的直接消耗宝石粉），由宝石融合板岩与宝石粉合成。">重生印记</span>（部分旧版神化或魔改包可能直接消耗宝石粉，以界面提示为准），并消耗经验。</li>
+              <li><strong>两大避坑提醒</strong>：① 右侧 3 个选项与原版附魔台一样受种子锁定，拿出来重放不会刷新，必须重铸一次才会换新词条；② <strong>重铸会重新随机孔数</strong>，重铸前务必先用撤回印记把贵重宝石拆下来！</li>
+            </ul>
+          </div>
+
+          <div class="wiki-card">
+            <div class="wiki-card-head">
+              <span class="wiki-card-title">4. 精准调词条：强化台（Augmenting）</span>
+              <span class="wiki-card-tag">单条毕业</span>
+            </div>
+            <ul>
+              <li><strong>适用时机</strong>：当你用重铸台洗出了满意的橙色神话装，但个别数值没满，或混进了 1 条废词条时，用<strong>强化台</strong>精准毕业。</li>
+              <li><strong>单条拉满数值</strong>：放入装备 + <span class="item" data-mod="神化 Apotheosis" data-tip="强化台专用燃料。单条属性升级消耗 2 个（数值 +25%），单条词条重洗消耗 1 个。">强化印记</span>，选中满意的词条点击升级，每次消耗 <strong>2 个强化印记 + 经验</strong>，将该词条强度直接提升 <strong>25%</strong> 直至拉满。</li>
+              <li><strong>单条替换重洗</strong>：选中不想要的废词条点击重洗，消耗 <strong>1 个强化印记 + 经验</strong>，<strong>只替换这一条词条</strong>为同类型的其他词条，完全不影响已洗好的极品属性。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-group">
+          <h3 class="step-heading">宝石升级（宝石切割台）与核心印记速查</h3>
+          <div class="mini-table-wrap">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>物品 / 工作台</th>
+                  <th>使用场所</th>
+                  <th>核心作用与配方要点</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>宝石融合板岩</strong></td>
+                  <td>工作台合成</td>
+                  <td>8 个深板岩 + 1 个宝石粉合成，几乎是所有神化印记的通用底材，建议常备一组。</td>
+                </tr>
+                <tr>
+                  <td><strong>镶孔印记 / 超级镶孔印记</strong></td>
+                  <td>锻造台</td>
+                  <td>给装备手动 +1 空宝石孔；普通版上限 3 孔，超级版可开出第 4 孔。</td>
+                </tr>
+                <tr>
+                  <td><strong>撤回印记</strong></td>
+                  <td>锻造台</td>
+                  <td>无损拔出装备上已镶嵌的<strong>全部</strong>宝石，装备与宝石均完好保留（重铸前必用）。</td>
+                </tr>
+                <tr>
+                  <td><strong>重生印记</strong></td>
+                  <td>重铸台</td>
+                  <td>重铸台燃料（由宝石融合板岩 + 宝石粉合成），配合稀有度材料刷新整件装备品质与词条。</td>
+                </tr>
+                <tr>
+                  <td><strong>强化印记</strong></td>
+                  <td>强化台</td>
+                  <td>强化台燃料：单条词条数值 +25% 消耗 2 个；单条词条重洗替换消耗 1 个。</td>
+                </tr>
+                <tr>
+                  <td><strong>宝石切割台</strong></td>
+                  <td>独立工作台</td>
+                  <td>放入 <strong>2 颗同名同品质宝石</strong> + 宝石粉 + 对应稀有度材料，逐级合成至最高阶<strong>完美（Perfect）</strong>宝石。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:12.5px; color:var(--text-muted); margin-top:6px;">维度限定提示：部分顶级宝石只在特定维度掉落——<strong>主世界</strong>（王室宝石、大地宝石等）、<strong>下界</strong>（血主宝石、炙热炼狱宝石等）、<strong>末地</strong>（末影涌动宝石、猎魔者宝石等），刷不到时记得切换对应维度打怪或开箱。</p>
+        </div>
+      </section>
+
+      <!-- Special Wiki 3: Fast XP -->
+      <section class="phase-card special" id="wiki-xp">
+        <div class="phase-header">
+          <div class="phase-title-wrap">
+            <div class="phase-num">XP</div>
+            <h2>补充专题：全阶段快速获取经验方案</h2>
+          </div>
+          <div class="phase-right">
+            <span class="time-pill">附魔不再缺级</span>
+          </div>
+        </div>
+
+        <div class="wiki-grid cols-3">
+          <div class="wiki-card">
+            <div class="wiki-card-head">
+              <span class="wiki-card-title">前期：砂轮扒附魔白嫖</span>
+              <span class="wiki-card-tag">0~30级最快</span>
+            </div>
+            <p>趁开局「真实隐身」扫荡各大遗迹时，把箱子里用不上的高附魔垃圾装备全带回家，直接扔进<strong>砂轮（Grindstone）</strong>洗掉附魔，瞬间白嫖大量前期经验，几分钟就能给幽邃镐和过渡装打满附魔。</p>
+          </div>
+
+          <div class="wiki-card">
+            <div class="wiki-card-head">
+              <span class="wiki-card-title">前中期：无限绿宝石换经验瓶</span>
+              <span class="wiki-card-tag">零风险挂机</span>
+            </div>
+            <p>拿到<strong>幸运币</strong>狂打<strong>假人</strong>实现绿宝石自由后，直接在整合包任务商店购买经验道具（如神器经验瓶），或找牧师村民批量兑换附魔之瓶，原地砸瓶子升级。</p>
+          </div>
+
+          <div class="wiki-card">
+            <div class="wiki-card-head">
+              <span class="wiki-card-title">中后期：知识的时代 + 刷怪笼</span>
+              <span class="wiki-card-tag">一刀上百级</span>
+            </div>
+            <p>神化模组最暴力的经验方案：武器打上<strong>「知识的时代」</strong>（怪物掉落物全转巨额经验）+ <strong>「抢夺」</strong>，再喝一瓶<strong>古代知识药水</strong>，对着改造成「无 AI + 极速」的刷怪笼挥几刀，瞬间从 0 级飙升到上百级。</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    《登神者：天阶咏叹》1.6.1fix 典藏圣典攻略 · 支持本地自动存档进度、全词条交互悬浮提示与暗/亮双主题切换
+  </footer>
+
+  <button class="back-to-top" id="backToTopBtn" type="button" title="返回顶部">↑ 返回顶部</button>
+
+  <!-- Floating Tooltip Container -->
+  <div id="floatingTooltip" class="floating-tooltip" role="tooltip" aria-hidden="true">
+    <div class="tip-header">
+      <span class="tip-title" id="tipTitle"></span>
+      <span class="tip-mod" id="tipMod"></span>
+    </div>
+    <div class="tip-body" id="tipBody"></div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'dsz_161fix_progress_v5';
+      const THEME_KEY = 'dsz_161fix_theme_v1';
+      const checkboxes = Array.from(document.querySelectorAll('input[type="checkbox"][data-id]'));
+      const notes = Array.from(document.querySelectorAll('details.mod-note'));
+      const progressFill = document.getElementById('progressFill');
+      const progressStat = document.getElementById('progressStat');
+      const themeBtn = document.getElementById('themeBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const toggleNotesBtn = document.getElementById('toggleNotesBtn');
+      const hideDoneBtn = document.getElementById('hideDoneBtn');
+      const searchInput = document.getElementById('searchInput');
+      const searchClear = document.getElementById('searchClear');
+      const searchCount = document.getElementById('searchCount');
+      const emptySearch = document.getElementById('emptySearch');
+      const backToTopBtn = document.getElementById('backToTopBtn');
+      const sections = Array.from(document.querySelectorAll('.phase-card'));
+
+      // Load saved progress
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem('dsz_161fix_progress_v4') || localStorage.getItem('dsz_161fix_progress_v3') || '{}');
+      } catch (e) {}
+
+      function updateProgress() {
+        const total = checkboxes.length;
+        const done = checkboxes.filter(cb => cb.checked).length;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        progressFill.style.width = pct + '%';
+        progressStat.textContent = `${done} / ${total} (${pct}%)`;
+
+        // Update per-phase counters in headers & sidebar
+        ['phase-1', 'phase-2', 'phase-3', 'phase-4'].forEach(phaseId => {
+          const sec = document.getElementById(phaseId);
+          if (!sec) return;
+          const phaseCbs = Array.from(sec.querySelectorAll('input[type="checkbox"][data-id]'));
+          const pTotal = phaseCbs.length;
+          const pDone = phaseCbs.filter(cb => cb.checked).length;
+          const isComplete = pTotal > 0 && pDone === pTotal;
+
+          const pill = document.querySelector(`[data-phase-pill="${phaseId}"]`);
+          if (pill) {
+            pill.textContent = isComplete ? `✓ ${pDone} / ${pTotal}` : `${pDone} / ${pTotal}`;
+            pill.classList.toggle('complete', isComplete);
+          }
+
+          const navBadge = document.querySelector(`[data-phase-nav="${phaseId}"]`);
+          if (navBadge) {
+            navBadge.textContent = isComplete ? '✓' : `${pDone}/${pTotal}`;
+            navBadge.classList.toggle('complete', isComplete);
+          }
+        });
+      }
+
+      let hideDone = false;
+      function applyHideDone() {
+        checkboxes.forEach(cb => {
+          const item = cb.closest('.check-item');
+          item.classList.toggle('hidden-by-filter', hideDone && cb.checked);
+        });
+      }
+
+      checkboxes.forEach(cb => {
+        const id = cb.dataset.id;
+        if (saved[id]) {
+          cb.checked = true;
+          cb.closest('.check-item').classList.add('done');
+        }
+        cb.addEventListener('change', () => {
+          saved[id] = cb.checked;
+          cb.closest('.check-item').classList.toggle('done', cb.checked);
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (e) {}
+          updateProgress();
+          applyHideDone();
+        });
+      });
+
+      updateProgress();
+
+      hideDoneBtn.addEventListener('click', () => {
+        hideDone = !hideDone;
+        hideDoneBtn.classList.toggle('active', hideDone);
+        hideDoneBtn.textContent = hideDone ? '显示全部条目' : '仅看未完成';
+        applyHideDone();
+      });
+
+      // Toggle all collapsible notes
+      let notesOpen = true;
+      toggleNotesBtn.addEventListener('click', () => {
+        notesOpen = !notesOpen;
+        notes.forEach(d => { d.open = notesOpen; });
+        toggleNotesBtn.textContent = notesOpen ? '收起折叠备注' : '展开折叠备注';
+      });
+
+      // Theme toggle
+      function applyTheme(mode) {
+        if (mode === 'light') {
+          document.body.classList.add('light');
+          themeBtn.textContent = '切换暗色主题';
+        } else {
+          document.body.classList.remove('light');
+          themeBtn.textContent = '切换亮色主题';
+        }
+      }
+
+      try {
+        applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+      } catch (e) {}
+
+      themeBtn.addEventListener('click', () => {
+        const next = document.body.classList.contains('light') ? 'dark' : 'light';
+        applyTheme(next);
+        try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+      });
+
+      // Reset checklist
+      resetBtn.addEventListener('click', () => {
+        if (!confirm('确定要清空所有已勾选的攻略进度吗？')) return;
+        saved = {};
+        checkboxes.forEach(cb => {
+          cb.checked = false;
+          cb.closest('.check-item').classList.remove('done');
+        });
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        updateProgress();
+        applyHideDone();
+      });
+
+      // Live Search Filter
+      function runSearch() {
+        const q = searchInput.value.trim().toLowerCase();
+        searchClear.style.display = q ? 'inline-flex' : 'none';
+
+        if (!q) {
+          sections.forEach(sec => sec.classList.remove('search-hidden'));
+          document.querySelectorAll('.check-item').forEach(el => el.classList.remove('search-match'));
+          searchCount.style.display = 'none';
+          emptySearch.style.display = 'none';
+          return;
+        }
+
+        let visibleSections = 0;
+        sections.forEach(sec => {
+          const text = sec.textContent.toLowerCase();
+          const tipText = Array.from(sec.querySelectorAll('[data-tip]'))
+            .map(el => el.getAttribute('data-tip') || '')
+            .join(' ')
+            .toLowerCase();
+          const matched = text.includes(q) || tipText.includes(q);
+          sec.classList.toggle('search-hidden', !matched);
+          if (matched) visibleSections++;
+
+          sec.querySelectorAll('.check-item').forEach(item => {
+            const itemText = item.textContent.toLowerCase();
+            const itemTips = Array.from(item.querySelectorAll('[data-tip]'))
+              .map(el => el.getAttribute('data-tip') || '')
+              .join(' ')
+              .toLowerCase();
+            item.classList.toggle('search-match', itemText.includes(q) || itemTips.includes(q));
+          });
+        });
+
+        searchCount.textContent = `${visibleSections} 个区块匹配`;
+        searchCount.style.display = 'inline';
+        emptySearch.style.display = visibleSections === 0 ? 'block' : 'none';
+      }
+
+      searchInput.addEventListener('input', runSearch);
+      searchClear.addEventListener('click', () => {
+        searchInput.value = '';
+        runSearch();
+        searchInput.focus();
+      });
+
+      // Scrollspy for sidebar
+      const navLinks = Array.from(document.querySelectorAll('.nav-list a'));
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            navLinks.forEach(a => {
+              a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+            });
+          }
+        });
+      }, { rootMargin: '-18% 0px -65% 0px' });
+
+      sections.forEach(sec => observer.observe(sec));
+
+      // Back to Top visibility
+      window.addEventListener('scroll', () => {
+        backToTopBtn.classList.toggle('visible', window.scrollY > 360);
+      }, { passive: true });
+
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Smart Floating Tooltip Logic
+      const tooltip = document.getElementById('floatingTooltip');
+      const tipTitle = document.getElementById('tipTitle');
+      const tipMod = document.getElementById('tipMod');
+      const tipBody = document.getElementById('tipBody');
+      let activeTarget = null;
+
+      function positionTooltip(target) {
+        const rect = target.getBoundingClientRect();
+        const tipRect = tooltip.getBoundingClientRect();
+        const margin = 10;
+
+        let top = rect.top - tipRect.height - margin;
+        if (top < 10) {
+          top = rect.bottom + margin;
+        }
+
+        let left = rect.left + (rect.width / 2) - (tipRect.width / 2);
+        const maxLeft = window.innerWidth - tipRect.width - 12;
+        if (left < 12) left = 12;
+        if (left > maxLeft) left = Math.max(12, maxLeft);
+
+        tooltip.style.top = top + 'px';
+        tooltip.style.left = left + 'px';
+      }
+
+      function showTooltip(target) {
+        const text = target.getAttribute('data-tip');
+        if (!text) return;
+        const mod = target.getAttribute('data-mod') || '机制说明';
+        tipTitle.textContent = target.textContent.trim();
+        tipMod.textContent = mod;
+        tipBody.textContent = text;
+        tooltip.classList.add('visible');
+        tooltip.setAttribute('aria-hidden', 'false');
+        activeTarget = target;
+        requestAnimationFrame(() => positionTooltip(target));
+      }
+
+      function hideTooltip() {
+        tooltip.classList.remove('visible');
+        tooltip.setAttribute('aria-hidden', 'true');
+        activeTarget = null;
+      }
+
+      document.addEventListener('mouseover', (e) => {
+        const target = e.target.closest('[data-tip]');
+        if (target) {
+          showTooltip(target);
+        }
+      });
+
+      document.addEventListener('mouseout', (e) => {
+        const target = e.target.closest('[data-tip]');
+        if (target && !target.contains(e.relatedTarget)) {
+          hideTooltip();
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        const target = e.target.closest('[data-tip]');
+        if (target) {
+          if (activeTarget === target) {
+            hideTooltip();
+          } else {
+            showTooltip(target);
+          }
+        } else if (activeTarget) {
+          hideTooltip();
+        }
+      });
+
+      window.addEventListener('scroll', () => {
+        if (activeTarget) hideTooltip();
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
